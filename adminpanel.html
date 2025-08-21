@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel Settings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginContainer" class="container" style="max-width:400px;margin:60px auto;">
+    <h2>🔒 Admin Login</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="adminUsername">Username</label>
+        <input id="adminUsername" type="text" placeholder="Enter username" />
+      </div>
+      <div class="form-group">
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password" placeholder="Enter password" />
+      </div>
+    </div>
+    <button id="btnLogin" class="btn btn-primary" style="width:100%;margin-top:16px;">Login</button>
+    <div id="loginError" style="color:red;margin-top:12px;display:none;"></div>
+  </div>
+  <div id="adminPanelContainer" class="container" style="max-width:600px;margin:40px auto;display:none;">
+    <h1>🗂️ Admin Panel Settings</h1>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="admin_remote_endpoint">Flow HTTP URL</label>
+  <input id="admin_remote_endpoint" type="text" placeholder="Enter endpoint URL" value=https://defaulta543e2f6ae4b4d1db263a38786ce68.44.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/146de521bc3a415d9dbbdfec5476be38/triggers/manual/paths/invoke/?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_bSEuYWnBRzJs_p7EvROZXVi6KLitzuyOtIlD7lEqLA readonly />
+      </div>
+      <div class="form-group">
+        <label for="admin_api_key">API Key</label>
+  <input id="admin_api_key" type="text" placeholder="Enter API key" value="3.14159265358979323846264" readonly />
+      </div>
+    </div>
+    <div class="form-row">
+      <div style="display: flex; gap: 8px; align-items: flex-end;">
+        <button id="btnTestPost" class="btn btn-secondary">🧪 Test</button>
+        <button id="btnPushPending" class="btn btn-secondary">📤 Push</button>
+        <button id="btnRefreshAdmin" class="btn btn-secondary">🔄 Refresh</button>
+      </div>
+    </div>
+    <div id="adminStatus" style="margin-top:16px;"></div>
+  </div>
+  <script>
+    // Simple hardcoded credentials (replace with secure backend in production)
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'password123';
+    document.getElementById('btnLogin').onclick = function() {
+      const u = document.getElementById('adminUsername').value.trim();
+      const p = document.getElementById('adminPassword').value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        document.getElementById('loginContainer').style.display = 'none';
+        document.getElementById('adminPanelContainer').style.display = 'block';
+        loadStaticAdminSettings();
+      } else {
+        document.getElementById('loginError').textContent = 'Invalid username or password.';
+        document.getElementById('loginError').style.display = 'block';
+      }
+    };
+    function loadStaticAdminSettings() {
+      // Load static settings from localStorage
+      const cfgRaw = localStorage.getItem('apex_remote_cfg');
+      let cfg = cfgRaw ? JSON.parse(cfgRaw) : {};
+      document.getElementById('admin_remote_endpoint').value = cfg.endpoint || '';
+      document.getElementById('admin_api_key').value = cfg.apiKey || '';
+      document.getElementById('admin_pin').value = localStorage.getItem('apex_admin_pin') || '';
+    }
+  </script>
+</body>
+</html>
